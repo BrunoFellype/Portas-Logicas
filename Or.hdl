@@ -1,0 +1,19 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/Or.hdl
+/**
+ * Or gate:
+ * if (a or b) out = 1, else out = 0 
+ */
+CHIP Or {
+//Formulando uma expressão booleana com a negação da interseção entre os valores invertidos de  A e B 
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    Not(in=a , out=Nota );
+    Not(in=b , out=Notb );
+    And(a=Nota , b=Notb , out=Andab );
+    Not(in=Andab , out=out );
+}
