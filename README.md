@@ -1,4 +1,4 @@
-# 🔧 Nand2Tetris Portas Lógicas e Arquitetura do Computador Hack
+# 🔧 Nand2Tetris - Portas Lógicas e Arquitetura do Computador Hack
 
 Este repositório reúne uma implementação prática de conceitos fundamentais de arquitetura de computadores, seguindo a abordagem do projeto educacional Nand2Tetris. Aqui, o estudo começa com portas lógicas simples e evolui até a criação de um computador funcional, passando por aritmética, memória, controle e execução de programas.
 
