@@ -1,0 +1,39 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/3/b/RAM16K.hdl
+/**
+ * Memory of 16K 16-bit registers.
+ * If load is asserted, the value of the register selected by
+ * address is set to in; Otherwise, the value does not change.
+ * The value of the selected register is emitted by out.
+ */
+
+//Realizado por Bruno Fellype
+
+CHIP RAM16K {
+    IN in[16], load, address[14];
+    OUT out[16];
+
+    PARTS:
+    DMux4Way(in=load , sel=address[12..13] , a=a , b=b , c=c , d=d );
+    RAM4K(in=in , load=a , address=address[0..11] , out=Ra );
+    RAM4K(in=in , load=b , address=address[0..11] , out=Rb );
+    RAM4K(in=in , load=c , address=address[0..11] , out=Rc );
+    RAM4K(in=in , load=d , address=address[0..11] , out=Rd );
+    Mux4Way16(a=Ra , b=Rb , c=Rc , d=Rd , sel=address[12..13] , out=out );
+    
+ /**   Também funcionou
+ 
+    DMux8Way(in=load , sel=address[11..13] , a=a , b=b , c=c , d=d , e=e , f=f , g=g , h=h );
+    RAM4K(in=in , load=a , address=address[0..11] , out=Ra );
+    RAM4K(in=in , load=b , address=address[0..11] , out=Rb );
+    RAM4K(in=in , load=c , address=address[0..11] , out=Rc );
+    RAM4K(in=in , load=d , address=address[0..11] , out=Rd );
+    RAM4K(in=in , load=e , address=address[0..11] , out=Re );
+    RAM4K(in=in , load=f , address=address[0..11] , out=Rf );
+    RAM4K(in=in , load=g , address=address[0..11] , out=Rg );
+    RAM4K(in=in , load=h , address=address[0..11] , out=Rh );
+    Mux8Way16(a=Ra , b=Rb , c=Rc , d=Rd , e=Re , f=Rf , g=Rg , h=Rh , sel=address[11..13] , out=out );
+    */
+}
